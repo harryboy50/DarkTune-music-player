@@ -1,0 +1,241 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Dark Tune - Now Playing</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500&amp;family=Plus+Jakarta+Sans:wght@400;600&amp;family=Sora:wght@700;800&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "on-primary-container": "#400071",
+                        "secondary-fixed": "#efdbff",
+                        "on-secondary": "#3f2160",
+                        "on-surface": "#e2e2e2",
+                        "primary-container": "#b76dff",
+                        "surface-container-high": "#282a2b",
+                        "error-container": "#93000a",
+                        "on-primary-fixed": "#2c0051",
+                        "on-surface-variant": "#cfc2d6",
+                        "outline-variant": "#4d4354",
+                        "surface-container-low": "#1a1c1c",
+                        "primary-fixed": "#f0dbff",
+                        "tertiary-fixed-dim": "#c8c6c5",
+                        "tertiary-fixed": "#e5e2e1",
+                        "secondary-fixed-dim": "#dbb8ff",
+                        "surface-container-highest": "#333535",
+                        "inverse-on-surface": "#2f3131",
+                        "on-tertiary": "#313030",
+                        "on-error": "#690005",
+                        "on-secondary-fixed-variant": "#573878",
+                        "on-primary-fixed-variant": "#6900b3",
+                        "tertiary-container": "#929090",
+                        "on-tertiary-fixed-variant": "#474646",
+                        "background": "#121414",
+                        "inverse-primary": "#842bd2",
+                        "secondary-container": "#573878",
+                        "primary": "#ddb7ff",
+                        "surface-dim": "#121414",
+                        "secondary": "#dbb8ff",
+                        "on-tertiary-container": "#2a2a29",
+                        "surface-container": "#1e2020",
+                        "on-secondary-fixed": "#29074a",
+                        "on-secondary-container": "#caa6ef",
+                        "inverse-surface": "#e2e2e2",
+                        "tertiary": "#c8c6c5",
+                        "outline": "#988d9f",
+                        "error": "#ffb4ab",
+                        "on-error-container": "#ffdad6",
+                        "surface-bright": "#37393a",
+                        "on-background": "#e2e2e2",
+                        "surface-container-lowest": "#0c0f0f",
+                        "surface-variant": "#333535",
+                        "surface": "#121414",
+                        "on-tertiary-fixed": "#1c1b1b",
+                        "primary-fixed-dim": "#ddb7ff",
+                        "on-primary": "#490080",
+                        "surface-tint": "#ddb7ff"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.25rem",
+                        "lg": "0.5rem",
+                        "xl": "0.75rem",
+                        "full": "9999px"
+                    },
+                    "spacing": {
+                        "stack-sm": "8px",
+                        "gutter": "24px",
+                        "margin-mobile": "20px",
+                        "margin-desktop": "48px",
+                        "section-gap": "64px",
+                        "stack-md": "16px",
+                        "stack-lg": "32px"
+                    },
+                    "fontFamily": {
+                        "headline-lg": ["Sora"],
+                        "label-sm": ["JetBrains Mono"],
+                        "title-md": ["Plus Jakarta Sans"],
+                        "display-lg": ["Sora"],
+                        "body-lg": ["Plus Jakarta Sans"],
+                        "headline-lg-mobile": ["Sora"]
+                    },
+                    "fontSize": {
+                        "headline-lg": ["32px", { "lineHeight": "40px", "letterSpacing": "-0.01em", "fontWeight": "700" }],
+                        "label-sm": ["12px", { "lineHeight": "16px", "letterSpacing": "0.05em", "fontWeight": "500" }],
+                        "title-md": ["20px", { "lineHeight": "28px", "fontWeight": "600" }],
+                        "display-lg": ["48px", { "lineHeight": "56px", "letterSpacing": "-0.02em", "fontWeight": "800" }],
+                        "body-lg": ["16px", { "lineHeight": "24px", "fontWeight": "400" }],
+                        "headline-lg-mobile": ["28px", { "lineHeight": "36px", "fontWeight": "700" }]
+                    }
+                }
+            }
+        }
+    </script>
+<style>
+        body {
+            background-color: #000000;
+        }
+        .glass-layer {
+            background-color: rgba(18, 18, 18, 0.6);
+            backdrop-filter: blur(24px);
+            -webkit-backdrop-filter: blur(24px);
+        }
+        .glass-border {
+            border: 1px solid transparent;
+            background-image: linear-gradient(rgba(18, 18, 18, 0.6), rgba(18, 18, 18, 0.6)), linear-gradient(to bottom right, rgba(255, 255, 255, 0.2), rgba(255, 255, 255, 0.05));
+            background-origin: border-box;
+            background-clip: padding-box, border-box;
+        }
+        .neon-glow {
+            box-shadow: 0 0 40px rgba(183, 109, 255, 0.3);
+        }
+        .neon-text-glow {
+            text-shadow: 0 0 10px rgba(183, 109, 255, 0.5);
+        }
+        
+        /* Dynamic Background Simulation */
+        .ambient-bg {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100vw;
+            height: 100vh;
+            z-index: -1;
+            background: radial-gradient(circle at 50% 50%, rgba(87, 56, 120, 0.4) 0%, rgba(18, 20, 20, 1) 70%);
+            animation: pulse-bg 10s infinite alternate ease-in-out;
+        }
+
+        @keyframes pulse-bg {
+            0% { transform: scale(1); opacity: 0.8; }
+            100% { transform: scale(1.1); opacity: 1; }
+        }
+        
+        /* Progress Bar Animation */
+        .progress-fill {
+            width: 65%;
+            position: relative;
+        }
+        .progress-fill::after {
+            content: '';
+            position: absolute;
+            right: -6px;
+            top: 50%;
+            transform: translateY(-50%);
+            width: 12px;
+            height: 12px;
+            background: #ddb7ff;
+            border-radius: 50%;
+            box-shadow: 0 0 10px #ddb7ff, 0 0 20px #b76dff;
+        }
+    </style>
+</head>
+<body class="text-on-surface min-h-screen flex flex-col items-center justify-center relative overflow-hidden font-body-lg">
+<div class="ambient-bg"></div>
+<!-- Main Player Container (Mobile Optimized) -->
+<main class="w-full max-w-md mx-auto h-[100dvh] flex flex-col justify-between px-margin-mobile py-8 relative z-10">
+<!-- Top Nav (Custom for Player) -->
+<header class="flex justify-between items-center w-full mb-section-gap">
+<button class="p-2 rounded-full glass-layer glass-border hover:bg-white/10 transition-colors">
+<span class="material-symbols-outlined text-on-surface" data-icon="keyboard_arrow_down">keyboard_arrow_down</span>
+</button>
+<div class="flex flex-col items-center">
+<span class="font-label-sm text-label-sm text-primary uppercase tracking-widest neon-text-glow">Now Playing</span>
+<span class="font-title-md text-title-md text-on-surface">Midnight Synth</span>
+</div>
+<button class="p-2 rounded-full glass-layer glass-border hover:bg-white/10 transition-colors">
+<span class="material-symbols-outlined text-on-surface" data-icon="more_vert">more_vert</span>
+</button>
+</header>
+<!-- Album Art -->
+<div class="relative w-full aspect-square max-w-[320px] mx-auto mb-stack-lg rounded-[2rem] glass-layer glass-border p-2 flex items-center justify-center neon-glow group cursor-pointer transition-transform duration-500 hover:scale-[1.02]">
+<img class="w-full h-full object-cover rounded-[1.5rem] shadow-2xl transition-all duration-500 group-hover:brightness-110" data-alt="A highly detailed, neon-drenched cyberpunk cityscape at midnight, viewed from a high vantage point. The scene is illuminated by vibrant purple and cyan neon signs reflecting off rain-slicked dark streets. The style is hyper-realistic 3D render with a moody, cinematic atmosphere, fitting for a dark synthwave music album cover. The overall color palette is dominated by deep blacks, rich purples, and electric blues." src="https://lh3.googleusercontent.com/aida-public/AB6AXuCdS2qZVf4rajtxaUxQpzqblYkBvp4GFfs3yzb2JPuuTwITvPmIZj0GvQ_yOvWVYDK71e-ibRva0O5KiZVuEPhOdZSZahTkL2bhZXT76lqaRuy6YJdNW9LsIDcKYzOFSx5M7vsKGY2DacrLK2eUW9IfPhes3YWE1poIHIxXK9mCFU-f_JyXMSLCtH2O6kWS5uDTtV_jXUkT-WfIfkxI2P_CEuNqijP2OFXQwSD9fkinYrL8PocdJZId"/>
+<!-- Simulated Equalizer Overlay on Hover -->
+<div class="absolute inset-0 rounded-[1.5rem] bg-black/40 opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-center justify-center gap-1">
+<div class="w-2 h-8 bg-primary rounded-full animate-[pulse_0.8s_ease-in-out_infinite]"></div>
+<div class="w-2 h-16 bg-primary rounded-full animate-[pulse_1.2s_ease-in-out_infinite_0.1s]"></div>
+<div class="w-2 h-10 bg-primary rounded-full animate-[pulse_0.9s_ease-in-out_infinite_0.2s]"></div>
+<div class="w-2 h-12 bg-primary rounded-full animate-[pulse_1.1s_ease-in-out_infinite_0.3s]"></div>
+<div class="w-2 h-6 bg-primary rounded-full animate-[pulse_0.7s_ease-in-out_infinite_0.4s]"></div>
+</div>
+</div>
+<!-- Track Info -->
+<div class="flex justify-between items-end w-full mb-stack-lg px-2">
+<div class="flex flex-col flex-1 truncate pr-4">
+<h1 class="font-headline-lg-mobile text-headline-lg-mobile text-on-surface truncate mb-1">Neon Genesis</h1>
+<h2 class="font-title-md text-title-md text-on-surface-variant truncate">The Midnight Riders</h2>
+</div>
+<button class="p-3 rounded-full glass-layer glass-border text-primary hover:bg-primary/20 transition-all shadow-[0_0_15px_rgba(183,109,255,0.2)]">
+<span class="material-symbols-outlined" data-icon="favorite" data-weight="fill">favorite</span>
+</button>
+</div>
+<!-- Progress Bar -->
+<div class="w-full mb-stack-lg px-2">
+<div class="h-1.5 w-full bg-surface-container-highest rounded-full overflow-hidden cursor-pointer relative">
+<div class="progress-fill h-full bg-gradient-to-r from-primary-container to-primary rounded-full relative"></div>
+</div>
+<div class="flex justify-between mt-2 font-label-sm text-label-sm text-on-surface-variant">
+<span>2:45</span>
+<span>4:20</span>
+</div>
+</div>
+<!-- Controls -->
+<div class="flex justify-between items-center w-full px-4 mb-stack-lg">
+<button class="p-2 text-on-surface-variant hover:text-primary transition-colors">
+<span class="material-symbols-outlined text-[24px]" data-icon="shuffle">shuffle</span>
+</button>
+<div class="flex items-center gap-6">
+<button class="p-3 rounded-full glass-layer glass-border text-on-surface hover:text-primary hover:bg-white/5 transition-all">
+<span class="material-symbols-outlined text-[32px]" data-icon="skip_previous" data-weight="fill">skip_previous</span>
+</button>
+<button class="w-20 h-20 rounded-full bg-gradient-to-br from-[#A855F7] to-[#D8B4FE] text-white flex items-center justify-center shadow-[0_0_30px_rgba(183,109,255,0.6)] hover:scale-105 transition-transform duration-300">
+<span class="material-symbols-outlined text-[40px] ml-2" data-icon="play_arrow" data-weight="fill">play_arrow</span>
+</button>
+<button class="p-3 rounded-full glass-layer glass-border text-on-surface hover:text-primary hover:bg-white/5 transition-all">
+<span class="material-symbols-outlined text-[32px]" data-icon="skip_next" data-weight="fill">skip_next</span>
+</button>
+</div>
+<button class="p-2 text-on-surface-variant hover:text-primary transition-colors">
+<span class="material-symbols-outlined text-[24px]" data-icon="repeat">repeat</span>
+</button>
+</div>
+<!-- Bottom Actions (Lyrics / Up Next) -->
+<div class="flex justify-center gap-4 w-full mt-auto pb-4">
+<button class="flex-1 py-3 px-4 rounded-xl glass-layer glass-border flex items-center justify-center gap-2 hover:bg-white/5 transition-colors">
+<span class="material-symbols-outlined text-on-surface-variant text-[20px]" data-icon="lyrics">lyrics</span>
+<span class="font-label-sm text-label-sm text-on-surface uppercase tracking-wider">Lyrics</span>
+</button>
+<button class="flex-1 py-3 px-4 rounded-xl glass-layer glass-border flex items-center justify-center gap-2 hover:bg-white/5 transition-colors">
+<span class="material-symbols-outlined text-on-surface-variant text-[20px]" data-icon="queue_music">queue_music</span>
+<span class="font-label-sm text-label-sm text-on-surface uppercase tracking-wider">Up Next</span>
+</button>
+</div>
+</main>
+</body></html>

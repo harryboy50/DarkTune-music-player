@@ -1,0 +1,309 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Dark Tune - Premium</title>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500&amp;family=Plus+Jakarta+Sans:wght@400;600&amp;family=Sora:wght@700;800&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">
+        tailwind.config = {
+          darkMode: "class",
+          theme: {
+            extend: {
+              "colors": {
+                      "outline-variant": "#4d4354",
+                      "secondary": "#dbb8ff",
+                      "on-secondary-fixed-variant": "#573878",
+                      "surface-variant": "#333535",
+                      "on-background": "#e2e2e2",
+                      "tertiary-container": "#929090",
+                      "secondary-container": "#573878",
+                      "on-primary-fixed": "#2c0051",
+                      "error": "#ffb4ab",
+                      "on-error": "#690005",
+                      "on-surface-variant": "#cfc2d6",
+                      "surface-container-highest": "#333535",
+                      "surface-container-high": "#282a2b",
+                      "on-error-container": "#ffdad6",
+                      "on-tertiary-fixed-variant": "#474646",
+                      "inverse-on-surface": "#2f3131",
+                      "tertiary": "#c8c6c5",
+                      "primary-fixed-dim": "#ddb7ff",
+                      "on-secondary": "#3f2160",
+                      "inverse-surface": "#e2e2e2",
+                      "surface-container": "#1e2020",
+                      "on-tertiary": "#313030",
+                      "on-primary-container": "#400071",
+                      "on-surface": "#e2e2e2",
+                      "surface-container-low": "#1a1c1c",
+                      "surface-bright": "#37393a",
+                      "on-tertiary-fixed": "#1c1b1b",
+                      "on-secondary-fixed": "#29074a",
+                      "on-primary": "#490080",
+                      "secondary-fixed-dim": "#dbb8ff",
+                      "tertiary-fixed-dim": "#c8c6c5",
+                      "on-secondary-container": "#caa6ef",
+                      "surface-container-lowest": "#0c0f0f",
+                      "primary-container": "#b76dff",
+                      "on-primary-fixed-variant": "#6900b3",
+                      "background": "#121414",
+                      "surface-dim": "#121414",
+                      "surface-tint": "#ddb7ff",
+                      "error-container": "#93000a",
+                      "tertiary-fixed": "#e5e2e1",
+                      "outline": "#988d9f",
+                      "surface": "#121414",
+                      "secondary-fixed": "#efdbff",
+                      "on-tertiary-container": "#2a2a29",
+                      "primary-fixed": "#f0dbff",
+                      "inverse-primary": "#842bd2",
+                      "primary": "#ddb7ff"
+              },
+              "borderRadius": {
+                      "DEFAULT": "0.25rem",
+                      "lg": "0.5rem",
+                      "xl": "0.75rem",
+                      "full": "9999px"
+              },
+              "spacing": {
+                      "margin-desktop": "48px",
+                      "stack-md": "16px",
+                      "stack-lg": "32px",
+                      "margin-mobile": "20px",
+                      "gutter": "24px",
+                      "section-gap": "64px",
+                      "stack-sm": "8px"
+              },
+              "fontFamily": {
+                      "display-lg": [
+                              "Sora"
+                      ],
+                      "label-sm": [
+                              "JetBrains Mono"
+                      ],
+                      "body-lg": [
+                              "Plus Jakarta Sans"
+                      ],
+                      "title-md": [
+                              "Plus Jakarta Sans"
+                      ],
+                      "headline-lg-mobile": [
+                              "Sora"
+                      ],
+                      "headline-lg": [
+                              "Sora"
+                      ]
+              },
+              "fontSize": {
+                      "display-lg": [
+                              "48px",
+                              {
+                                      "lineHeight": "56px",
+                                      "letterSpacing": "-0.02em",
+                                      "fontWeight": "800"
+                              }
+                      ],
+                      "label-sm": [
+                              "12px",
+                              {
+                                      "lineHeight": "16px",
+                                      "letterSpacing": "0.05em",
+                                      "fontWeight": "500"
+                              }
+                      ],
+                      "body-lg": [
+                              "16px",
+                              {
+                                      "lineHeight": "24px",
+                                      "fontWeight": "400"
+                              }
+                      ],
+                      "title-md": [
+                              "20px",
+                              {
+                                      "lineHeight": "28px",
+                                      "fontWeight": "600"
+                              }
+                      ],
+                      "headline-lg-mobile": [
+                              "28px",
+                              {
+                                      "lineHeight": "36px",
+                                      "fontWeight": "700"
+                              }
+                      ],
+                      "headline-lg": [
+                              "32px",
+                              {
+                                      "lineHeight": "40px",
+                                      "letterSpacing": "-0.01em",
+                                      "fontWeight": "700"
+                              }
+                      ]
+              }
+      },
+          },
+        }
+    </script>
+<style>
+        /* Glassmorphism utilities */
+        .glass-panel {
+            background: rgba(18, 20, 20, 0.6);
+            backdrop-filter: blur(24px);
+            -webkit-backdrop-filter: blur(24px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+        .neon-glow {
+            box-shadow: 0 0 30px rgba(221, 183, 255, 0.3);
+        }
+        .btn-gradient {
+            background: linear-gradient(135deg, #A855F7, #D8B4FE);
+        }
+    </style>
+</head>
+<body class="bg-black text-on-surface min-h-screen selection:bg-primary selection:text-on-primary font-body-lg pb-32">
+<!-- Top Navigation (Shell suppressed for this flow, using a simple back header) -->
+<header class="fixed top-0 left-0 right-0 z-50 flex items-center justify-between px-margin-mobile md:px-margin-desktop py-4 bg-surface/60 backdrop-blur-3xl border-b border-white/10">
+<button class="text-on-surface hover:text-primary transition-colors flex items-center gap-2">
+<span class="material-symbols-outlined">arrow_back</span>
+<span class="font-label-sm text-label-sm uppercase hidden md:inline">Back</span>
+</button>
+<div class="font-headline-lg-mobile text-headline-lg-mobile font-bold text-primary tracking-tight">Dark Tune</div>
+<div class="w-8"></div> <!-- Spacer for flex balance -->
+</header>
+<!-- Main Content -->
+<main class="pt-[100px] px-margin-mobile md:px-margin-desktop max-w-[1200px] mx-auto">
+<!-- Hero Section -->
+<section class="text-center py-section-gap">
+<div class="inline-flex items-center gap-2 px-4 py-2 rounded-full glass-panel mb-6">
+<span class="material-symbols-outlined text-primary text-sm" style="font-variation-settings: 'FILL' 1;">stars</span>
+<span class="font-label-sm text-label-sm text-primary uppercase">Unlock the full experience</span>
+</div>
+<h1 class="font-display-lg text-display-lg text-on-surface mb-stack-md leading-tight">
+                Go <span class="text-transparent bg-clip-text bg-gradient-to-r from-primary to-secondary">Premium</span>
+</h1>
+<p class="font-body-lg text-body-lg text-on-surface-variant max-w-2xl mx-auto">
+                Elevate your listening experience with high-fidelity audio, zero interruptions, and unlimited offline access.
+            </p>
+</section>
+<!-- Feature List -->
+<section class="mb-section-gap max-w-3xl mx-auto">
+<div class="grid grid-cols-1 md:grid-cols-2 gap-gutter">
+<div class="flex items-center gap-4 glass-panel p-4 rounded-xl">
+<div class="w-10 h-10 rounded-full bg-primary/10 flex items-center justify-center shrink-0 neon-glow">
+<span class="material-symbols-outlined text-primary">block</span>
+</div>
+<div>
+<h3 class="font-title-md text-title-md text-on-surface">Ad-free music</h3>
+<p class="font-body-lg text-body-lg text-sm text-on-surface-variant">Listen without interruptions</p>
+</div>
+</div>
+<div class="flex items-center gap-4 glass-panel p-4 rounded-xl">
+<div class="w-10 h-10 rounded-full bg-primary/10 flex items-center justify-center shrink-0 neon-glow">
+<span class="material-symbols-outlined text-primary">download</span>
+</div>
+<div>
+<h3 class="font-title-md text-title-md text-on-surface">Offline downloads</h3>
+<p class="font-body-lg text-body-lg text-sm text-on-surface-variant">Take your tunes anywhere</p>
+</div>
+</div>
+<div class="flex items-center gap-4 glass-panel p-4 rounded-xl">
+<div class="w-10 h-10 rounded-full bg-primary/10 flex items-center justify-center shrink-0 neon-glow">
+<span class="material-symbols-outlined text-primary">graphic_eq</span>
+</div>
+<div>
+<h3 class="font-title-md text-title-md text-on-surface">High-fidelity audio</h3>
+<p class="font-body-lg text-body-lg text-sm text-on-surface-variant">Studio-quality lossless sound</p>
+</div>
+</div>
+<div class="flex items-center gap-4 glass-panel p-4 rounded-xl">
+<div class="w-10 h-10 rounded-full bg-primary/10 flex items-center justify-center shrink-0 neon-glow">
+<span class="material-symbols-outlined text-primary">auto_awesome</span>
+</div>
+<div>
+<h3 class="font-title-md text-title-md text-on-surface">Smart Mixes</h3>
+<p class="font-body-lg text-body-lg text-sm text-on-surface-variant">AI-powered personalized playlists</p>
+</div>
+</div>
+</div>
+</section>
+<!-- Pricing Cards -->
+<section class="grid grid-cols-1 md:grid-cols-2 gap-gutter max-w-4xl mx-auto mb-section-gap">
+<!-- Individual Plan -->
+<div class="glass-panel rounded-[24px] p-8 flex flex-col relative overflow-hidden group hover:border-primary/50 transition-colors duration-300">
+<div class="absolute -top-24 -right-24 w-48 h-48 bg-primary/20 rounded-full blur-[50px] group-hover:bg-primary/40 transition-colors duration-500"></div>
+<div class="mb-stack-lg relative z-10">
+<h2 class="font-headline-lg-mobile text-headline-lg-mobile text-on-surface mb-2">Premium Individual</h2>
+<p class="font-body-lg text-body-lg text-on-surface-variant mb-6">Perfect for solo listeners.</p>
+<div class="flex items-baseline gap-1">
+<span class="font-display-lg text-display-lg text-primary">$9.99</span>
+<span class="font-body-lg text-body-lg text-on-surface-variant">/month</span>
+</div>
+</div>
+<ul class="space-y-4 mb-stack-lg flex-grow relative z-10">
+<li class="flex items-center gap-3">
+<span class="material-symbols-outlined text-primary" style="font-variation-settings: 'FILL' 1;">check_circle</span>
+<span class="font-body-lg text-body-lg text-on-surface">1 Premium account</span>
+</li>
+<li class="flex items-center gap-3">
+<span class="material-symbols-outlined text-primary" style="font-variation-settings: 'FILL' 1;">check_circle</span>
+<span class="font-body-lg text-body-lg text-on-surface">Cancel anytime</span>
+</li>
+<li class="flex items-center gap-3">
+<span class="material-symbols-outlined text-primary" style="font-variation-settings: 'FILL' 1;">check_circle</span>
+<span class="font-body-lg text-body-lg text-on-surface">1 month free for new users</span>
+</li>
+</ul>
+<button class="w-full py-4 rounded-xl font-title-md text-title-md bg-transparent border border-primary/50 text-primary hover:bg-primary/10 transition-colors relative z-10">
+                    Get Individual
+                </button>
+</div>
+<!-- Family Plan (Highlighted) -->
+<div class="glass-panel rounded-[24px] p-8 flex flex-col relative overflow-hidden border-primary/40 neon-glow transform md:-translate-y-4">
+<div class="absolute inset-0 bg-gradient-to-br from-primary/10 to-transparent"></div>
+<div class="absolute top-0 right-0 bg-primary text-on-primary font-label-sm text-label-sm px-4 py-1 rounded-bl-xl uppercase tracking-wider">Best Value</div>
+<div class="mb-stack-lg relative z-10 mt-4">
+<h2 class="font-headline-lg-mobile text-headline-lg-mobile text-on-surface mb-2">Premium Family</h2>
+<p class="font-body-lg text-body-lg text-on-surface-variant mb-6">Up to 6 accounts for family members.</p>
+<div class="flex items-baseline gap-1">
+<span class="font-display-lg text-display-lg text-primary">$15.99</span>
+<span class="font-body-lg text-body-lg text-on-surface-variant">/month</span>
+</div>
+</div>
+<ul class="space-y-4 mb-stack-lg flex-grow relative z-10">
+<li class="flex items-center gap-3">
+<span class="material-symbols-outlined text-primary" style="font-variation-settings: 'FILL' 1;">check_circle</span>
+<span class="font-body-lg text-body-lg text-on-surface">Up to 6 Premium accounts</span>
+</li>
+<li class="flex items-center gap-3">
+<span class="material-symbols-outlined text-primary" style="font-variation-settings: 'FILL' 1;">check_circle</span>
+<span class="font-body-lg text-body-lg text-on-surface">Block explicit music</span>
+</li>
+<li class="flex items-center gap-3">
+<span class="material-symbols-outlined text-primary" style="font-variation-settings: 'FILL' 1;">check_circle</span>
+<span class="font-body-lg text-body-lg text-on-surface">Family Mix playlist</span>
+</li>
+</ul>
+<button class="w-full py-4 rounded-xl font-title-md text-title-md btn-gradient text-white shadow-[0_0_20px_rgba(168,85,247,0.4)] hover:shadow-[0_0_30px_rgba(168,85,247,0.6)] transition-shadow relative z-10">
+                    Get Family
+                </button>
+</div>
+</section>
+<!-- Footer Links -->
+<footer class="text-center space-y-4 border-t border-white/10 pt-8 mt-8">
+<div class="flex justify-center gap-6">
+<a class="font-label-sm text-label-sm text-on-surface-variant hover:text-primary transition-colors" href="#">Restore Purchase</a>
+<span class="text-on-surface-variant">•</span>
+<a class="font-label-sm text-label-sm text-on-surface-variant hover:text-primary transition-colors" href="#">Terms of Service</a>
+<span class="text-on-surface-variant">•</span>
+<a class="font-label-sm text-label-sm text-on-surface-variant hover:text-primary transition-colors" href="#">Privacy Policy</a>
+</div>
+<p class="font-body-lg text-[10px] text-on-surface-variant/50 max-w-2xl mx-auto">
+                Only for users who haven't already tried Premium. By clicking "Get Started", you agree to the Terms of Use. Price varies by region.
+            </p>
+</footer>
+</main>
+</body></html>

@@ -1,0 +1,241 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>AI Daily Mix - Dark Tune</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600&amp;family=Sora:wght@700;800&amp;family=JetBrains+Mono:wght@500&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "on-background": "#e2e2e2",
+                        "surface-bright": "#37393a",
+                        "surface-container-highest": "#333535",
+                        "surface-container-high": "#282a2b",
+                        "inverse-on-surface": "#2f3131",
+                        "on-tertiary-fixed": "#1c1b1b",
+                        "tertiary-container": "#929090",
+                        "on-tertiary": "#313030",
+                        "error": "#ffb4ab",
+                        "on-secondary": "#3f2160",
+                        "on-primary-fixed-variant": "#6900b3",
+                        "on-primary": "#490080",
+                        "surface-tint": "#ddb7ff",
+                        "surface": "#121414",
+                        "on-primary-fixed": "#2c0051",
+                        "background": "#121414",
+                        "on-surface": "#e2e2e2",
+                        "inverse-primary": "#842bd2",
+                        "tertiary": "#c8c6c5",
+                        "surface-dim": "#121414",
+                        "secondary": "#dbb8ff",
+                        "secondary-fixed": "#efdbff",
+                        "surface-container-low": "#1a1c1c",
+                        "on-primary-container": "#400071",
+                        "on-error-container": "#ffdad6",
+                        "tertiary-fixed-dim": "#c8c6c5",
+                        "primary-container": "#b76dff",
+                        "secondary-fixed-dim": "#dbb8ff",
+                        "primary-fixed": "#f0dbff",
+                        "error-container": "#93000a",
+                        "primary": "#ddb7ff",
+                        "tertiary-fixed": "#e5e2e1",
+                        "primary-fixed-dim": "#ddb7ff",
+                        "on-error": "#690005",
+                        "surface-container": "#1e2020",
+                        "on-secondary-container": "#caa6ef",
+                        "surface-container-lowest": "#0c0f0f",
+                        "secondary-container": "#573878",
+                        "inverse-surface": "#e2e2e2",
+                        "on-tertiary-container": "#2a2a29",
+                        "outline": "#988d9f",
+                        "on-surface-variant": "#cfc2d6",
+                        "on-tertiary-fixed-variant": "#474646",
+                        "on-secondary-fixed": "#29074a",
+                        "surface-variant": "#333535",
+                        "outline-variant": "#4d4354",
+                        "on-secondary-fixed-variant": "#573878"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.25rem",
+                        "lg": "0.5rem",
+                        "xl": "0.75rem",
+                        "full": "9999px"
+                    },
+                    "spacing": {
+                        "stack-sm": "8px",
+                        "margin-mobile": "20px",
+                        "gutter": "24px",
+                        "stack-lg": "32px",
+                        "stack-md": "16px",
+                        "margin-desktop": "48px",
+                        "section-gap": "64px"
+                    },
+                    "fontFamily": {
+                        "label-sm": ["JetBrains Mono"],
+                        "title-md": ["Plus Jakarta Sans"],
+                        "body-lg": ["Plus Jakarta Sans"],
+                        "headline-lg-mobile": ["Sora"],
+                        "headline-lg": ["Sora"],
+                        "display-lg": ["Sora"]
+                    },
+                    "fontSize": {
+                        "label-sm": ["12px", { "lineHeight": "16px", "letterSpacing": "0.05em", "fontWeight": "500" }],
+                        "title-md": ["20px", { "lineHeight": "28px", "fontWeight": "600" }],
+                        "body-lg": ["16px", { "lineHeight": "24px", "fontWeight": "400" }],
+                        "headline-lg-mobile": ["28px", { "lineHeight": "36px", "fontWeight": "700" }],
+                        "headline-lg": ["32px", { "lineHeight": "40px", "letterSpacing": "-0.01em", "fontWeight": "700" }],
+                        "display-lg": ["48px", { "lineHeight": "56px", "letterSpacing": "-0.02em", "fontWeight": "800" }]
+                    }
+                }
+            }
+        }
+    </script>
+<style>
+        .glass-panel {
+            background: rgba(18, 18, 18, 0.6);
+            backdrop-filter: blur(24px);
+            -webkit-backdrop-filter: blur(24px);
+            border: 1px solid transparent;
+            background-clip: padding-box;
+            position: relative;
+        }
+        .glass-panel::before {
+            content: '';
+            position: absolute;
+            top: 0; right: 0; bottom: 0; left: 0;
+            z-index: -1;
+            margin: -1px;
+            border-radius: inherit;
+            background: linear-gradient(135deg, rgba(255,255,255,0.2) 0%, rgba(255,255,255,0.05) 100%);
+        }
+        .neon-glow {
+            box-shadow: 0 0 30px rgba(168, 85, 247, 0.3);
+        }
+        .primary-gradient-btn {
+            background: linear-gradient(135deg, #A855F7 0%, #D8B4FE 100%);
+        }
+    </style>
+</head>
+<body class="bg-background text-on-background min-h-screen pb-[100px] overflow-x-hidden selection:bg-primary-container selection:text-on-primary-container">
+<!-- TopAppBar -->
+<header class="fixed top-0 z-50 w-full bg-surface/60 backdrop-blur-3xl border-b border-white/10 flex justify-between items-center px-margin-mobile pt-4 pb-2 md:px-margin-desktop">
+<button class="w-10 h-10 rounded-full overflow-hidden hover:bg-white/5 transition-colors flex items-center justify-center">
+<span class="material-symbols-outlined text-primary" style="font-variation-settings: 'FILL' 1;">arrow_back</span>
+</button>
+<h1 class="font-headline-lg-mobile text-headline-lg-mobile md:font-headline-lg md:text-headline-lg font-bold text-on-surface">AI Daily Mix</h1>
+<button class="w-10 h-10 rounded-full hover:bg-white/5 transition-colors flex items-center justify-center">
+<span class="material-symbols-outlined text-primary">more_vert</span>
+</button>
+</header>
+<!-- Main Content -->
+<main class="pt-[100px] px-margin-mobile md:px-margin-desktop max-w-4xl mx-auto space-y-stack-lg">
+<!-- Hero Section -->
+<section class="relative w-full aspect-square md:aspect-video rounded-xl overflow-hidden glass-panel neon-glow flex flex-col justify-end p-gutter">
+<div class="absolute inset-0 z-0">
+<img alt="Fluid Art Cover" class="w-full h-full object-cover opacity-80" data-alt="A mesmerizing fluid art texture featuring swirling patterns of neon purple, electric blue, and deep true black. The fluid looks like it's glowing from within, capturing an immersive, nocturnal, and sophisticated aesthetic suited for a premium music platform. The lighting is dramatic and creates a sense of deep space." src="https://lh3.googleusercontent.com/aida-public/AB6AXuDmznNC8ZS6Jo_zRt6e5VrSOm7vHUWecYtwfRhNtRhwONV7mZ_sjj4-uhk9KaiD8-O8QkOqRq5e9AcMcE1Ht05tdTs82mbqQV5aG5iGF5hO32oSRib4VHt00Fd6pFRKs3bHgO5C-ytG8iAZ9ROX6wTN5j6lFq7t2_5YQI4EsX303SSHvQnvUyhFMt3KuOMP3evI_l-vugnhMaRT7I0rfpwzHDISIDgJFAPiwyzZ8QygTlf3qeCDIS9d"/>
+<div class="absolute inset-0 bg-gradient-to-t from-background via-background/60 to-transparent"></div>
+</div>
+<div class="relative z-10 space-y-stack-sm mb-stack-md md:mb-0 md:max-w-2xl">
+<div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-surface-container-high/80 border border-white/10 backdrop-blur-md w-fit">
+<span class="material-symbols-outlined text-primary text-sm" style="font-variation-settings: 'FILL' 1;">auto_awesome</span>
+<span class="font-label-sm text-label-sm text-primary uppercase tracking-wider">AI Generated</span>
+</div>
+<h2 class="font-display-lg text-display-lg text-on-surface drop-shadow-lg">A journey through synthwave and dark techno.</h2>
+<p class="font-body-lg text-body-lg text-on-surface-variant">Tailored to your nocturnal rhythm.</p>
+</div>
+</section>
+<!-- Controls -->
+<section class="glass-panel p-stack-sm rounded-xl flex items-center justify-between sticky top-[80px] z-40 neon-glow">
+<button class="primary-gradient-btn text-on-primary-container px-6 py-3 rounded-lg font-title-md text-title-md flex items-center gap-2 hover:scale-95 transition-transform duration-200 shadow-[0_0_20px_rgba(168,85,247,0.5)]">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">play_arrow</span>
+                Play Mix
+            </button>
+<div class="flex gap-4 pr-2">
+<button class="w-12 h-12 rounded-full hover:bg-white/5 transition-colors flex items-center justify-center text-on-surface-variant hover:text-primary">
+<span class="material-symbols-outlined">shuffle</span>
+</button>
+<button class="w-12 h-12 rounded-full hover:bg-white/5 transition-colors flex items-center justify-center text-on-surface-variant hover:text-primary">
+<span class="material-symbols-outlined">favorite_border</span>
+</button>
+</div>
+</section>
+<!-- Tracklist -->
+<section class="space-y-stack-sm pb-section-gap">
+<!-- Track 1 -->
+<div class="group flex items-center gap-4 p-3 rounded-lg hover:bg-surface-container-low transition-colors cursor-pointer relative overflow-hidden">
+<div class="w-12 h-12 rounded bg-surface-container-highest flex-shrink-0 relative overflow-hidden">
+<img alt="Album Art" class="w-full h-full object-cover" data-alt="Dark, moody album art featuring a stylized synthwave sunset in deep purples and blacks. High contrast, premium aesthetic." src="https://lh3.googleusercontent.com/aida-public/AB6AXuDne-gdcFHQJextmO2fZRkZplr60AXH1SgMRdLFQB_ls1PI92sMbEGl8DEUaPz2sbfy-sVSxyq77P4Oy3ImvVhCSwK4AzCZa6qlQSa-X6dzkfbF8_IdVgbZ7Srt5CmFTBD0pz2u9lAiPzzMapMm4xON9Pa_JJFXG665tP-bvsWQmfWVuMGUMd0MI3PhhQaT6yi4S3nuo-Fs5Y_vf8Ne7zEYOSjAEVRiSWNyZmne0eBinY06ESHx-b2X"/>
+</div>
+<div class="flex-grow min-w-0">
+<h4 class="font-title-md text-title-md text-on-surface truncate group-hover:text-primary transition-colors">Neon Horizon</h4>
+<p class="font-body-lg text-body-lg text-on-surface-variant text-sm truncate">Nightcall Syndicate</p>
+</div>
+<div class="flex flex-col items-end flex-shrink-0">
+<span class="font-label-sm text-label-sm text-primary">98% MATCH</span>
+<span class="font-label-sm text-label-sm text-on-surface-variant font-normal">3:42</span>
+</div>
+<button class="absolute right-4 top-1/2 -translate-y-1/2 opacity-0 group-hover:opacity-100 transition-opacity w-10 h-10 rounded-full bg-surface/80 backdrop-blur flex items-center justify-center text-primary">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">play_arrow</span>
+</button>
+</div>
+<!-- Track 2 -->
+<div class="group flex items-center gap-4 p-3 rounded-lg hover:bg-surface-container-low transition-colors cursor-pointer relative overflow-hidden">
+<div class="w-12 h-12 rounded bg-surface-container-highest flex-shrink-0 relative overflow-hidden">
+<img alt="Album Art" class="w-full h-full object-cover" data-alt="Abstract, dark techno album cover with sharp geometric lines illuminated by subtle neon blue light on a pitch-black background." src="https://lh3.googleusercontent.com/aida-public/AB6AXuCnjEmrQUtjIxwH3HuUoBQoEql8RlBsBJ62VElYJmpdZNkY1OZwwhrgc9O_Uaz4t1BLHUb-WTr__7mbhgByrURMYxPa0Eh59RjEKkaa4LuKF1l2HB9LtFtSZXkkid3m5Z9Sf7lJ-RkVs4dyjw6SwhUrJFllQXB4IGj3OeQmmQ3lyz2HDv6JBzi8d_vWAh71ugUXH_MJ-TIzdwqPJy_oonouqig3GpWb3T_hgrxLLsk15kyn0WNur1aN"/>
+</div>
+<div class="flex-grow min-w-0">
+<h4 class="font-title-md text-title-md text-on-surface truncate group-hover:text-primary transition-colors">Void Protocol</h4>
+<p class="font-body-lg text-body-lg text-on-surface-variant text-sm truncate">Binary Shadows</p>
+</div>
+<div class="flex flex-col items-end flex-shrink-0">
+<span class="font-label-sm text-label-sm text-primary">95% MATCH</span>
+<span class="font-label-sm text-label-sm text-on-surface-variant font-normal">4:15</span>
+</div>
+<button class="absolute right-4 top-1/2 -translate-y-1/2 opacity-0 group-hover:opacity-100 transition-opacity w-10 h-10 rounded-full bg-surface/80 backdrop-blur flex items-center justify-center text-primary">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">play_arrow</span>
+</button>
+</div>
+<!-- Track 3 -->
+<div class="group flex items-center gap-4 p-3 rounded-lg hover:bg-surface-container-low transition-colors cursor-pointer relative overflow-hidden">
+<div class="w-12 h-12 rounded bg-surface-container-highest flex-shrink-0 relative overflow-hidden">
+<img alt="Album Art" class="w-full h-full object-cover" data-alt="Atmospheric album artwork showing a futuristic cityscape silhouette at night, shrouded in purple fog." src="https://lh3.googleusercontent.com/aida-public/AB6AXuCJdgYY2PEQnzaAI6Rd0aAhrP3Cj3klmj9LVvrtN6V8x9HjmjFc4QFcd3gU9Y1-u_X4AIpeLrk34mJmdIlAUYAsdm1lasMDqg3PMdySdcGuHLOHW35c6IIG4EdMXifI2P6OX8pFOzn2QON5nOXrYjP2tiTO6xH9aw6AIN1FcChgev87XFLkDUTUyL5s8BDgallKh36R6lOv0wK0EUjs9ufG3I9WzxaADX_fQZHlG8htwklMqq76iGvl"/>
+</div>
+<div class="flex-grow min-w-0">
+<h4 class="font-title-md text-title-md text-on-surface truncate group-hover:text-primary transition-colors">Cybernetic Pulse</h4>
+<p class="font-body-lg text-body-lg text-on-surface-variant text-sm truncate">Grid Runner</p>
+</div>
+<div class="flex flex-col items-end flex-shrink-0">
+<span class="font-label-sm text-label-sm text-primary">91% MATCH</span>
+<span class="font-label-sm text-label-sm text-on-surface-variant font-normal">3:58</span>
+</div>
+<button class="absolute right-4 top-1/2 -translate-y-1/2 opacity-0 group-hover:opacity-100 transition-opacity w-10 h-10 rounded-full bg-surface/80 backdrop-blur flex items-center justify-center text-primary">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">play_arrow</span>
+</button>
+</div>
+<!-- Track 4 -->
+<div class="group flex items-center gap-4 p-3 rounded-lg hover:bg-surface-container-low transition-colors cursor-pointer relative overflow-hidden">
+<div class="w-12 h-12 rounded bg-surface-container-highest flex-shrink-0 relative overflow-hidden">
+<img alt="Album Art" class="w-full h-full object-cover" data-alt="Minimalist dark mode album cover featuring a single, glowing neon purple audio waveform against a textured black background." src="https://lh3.googleusercontent.com/aida-public/AB6AXuAkQQAHpTmC9vE51eWrOJH8ltMOn_x8Ht--HOYLKSSGYUlN_cncsP6m4jGo9qm5YQFObATecjQ_Fn3Whd_yUiuiSmgCilFr_fuy1ABNaJsqiOHE3CXgJhVXjAvUm6hdFMGRttzYaR13WmZGJ3wH0787fUDpeOAY6smvzptxHnfQzG2Uy2nvlQ8zZRAEj0L1QNfAW5j_S9kvZYG5xWN66NvHXh5Ov6Gdg9_wR9W5bo_9Ban7e6Nc0qXA"/>
+</div>
+<div class="flex-grow min-w-0">
+<h4 class="font-title-md text-title-md text-on-surface truncate group-hover:text-primary transition-colors">Deep State</h4>
+<p class="font-body-lg text-body-lg text-on-surface-variant text-sm truncate">Null Entity</p>
+</div>
+<div class="flex flex-col items-end flex-shrink-0">
+<span class="font-label-sm text-label-sm text-primary">88% MATCH</span>
+<span class="font-label-sm text-label-sm text-on-surface-variant font-normal">5:12</span>
+</div>
+<button class="absolute right-4 top-1/2 -translate-y-1/2 opacity-0 group-hover:opacity-100 transition-opacity w-10 h-10 rounded-full bg-surface/80 backdrop-blur flex items-center justify-center text-primary">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">play_arrow</span>
+</button>
+</div>
+</section>
+</main>
+</body></html>

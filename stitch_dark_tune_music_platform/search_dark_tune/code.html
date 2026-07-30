@@ -1,0 +1,261 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Dark Tune - Search</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500&amp;family=Plus+Jakarta+Sans:wght@400;600&amp;family=Sora:wght@700;800&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "on-primary-container": "#400071",
+                        "secondary-fixed": "#efdbff",
+                        "on-secondary": "#3f2160",
+                        "on-surface": "#e2e2e2",
+                        "primary-container": "#b76dff",
+                        "surface-container-high": "#282a2b",
+                        "error-container": "#93000a",
+                        "on-primary-fixed": "#2c0051",
+                        "on-surface-variant": "#cfc2d6",
+                        "outline-variant": "#4d4354",
+                        "surface-container-low": "#1a1c1c",
+                        "primary-fixed": "#f0dbff",
+                        "tertiary-fixed-dim": "#c8c6c5",
+                        "tertiary-fixed": "#e5e2e1",
+                        "secondary-fixed-dim": "#dbb8ff",
+                        "surface-container-highest": "#333535",
+                        "inverse-on-surface": "#2f3131",
+                        "on-tertiary": "#313030",
+                        "on-error": "#690005",
+                        "on-secondary-fixed-variant": "#573878",
+                        "on-primary-fixed-variant": "#6900b3",
+                        "tertiary-container": "#929090",
+                        "on-tertiary-fixed-variant": "#474646",
+                        "background": "#121414",
+                        "inverse-primary": "#842bd2",
+                        "secondary-container": "#573878",
+                        "primary": "#ddb7ff",
+                        "surface-dim": "#121414",
+                        "secondary": "#dbb8ff",
+                        "on-tertiary-container": "#2a2a29",
+                        "surface-container": "#1e2020",
+                        "on-secondary-fixed": "#29074a",
+                        "on-secondary-container": "#caa6ef",
+                        "inverse-surface": "#e2e2e2",
+                        "tertiary": "#c8c6c5",
+                        "outline": "#988d9f",
+                        "error": "#ffb4ab",
+                        "on-error-container": "#ffdad6",
+                        "surface-bright": "#37393a",
+                        "on-background": "#e2e2e2",
+                        "surface-container-lowest": "#0c0f0f",
+                        "surface-variant": "#333535",
+                        "surface": "#121414",
+                        "on-tertiary-fixed": "#1c1b1b",
+                        "primary-fixed-dim": "#ddb7ff",
+                        "on-primary": "#490080",
+                        "surface-tint": "#ddb7ff"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.25rem",
+                        "lg": "0.5rem",
+                        "xl": "0.75rem",
+                        "full": "9999px"
+                    },
+                    "spacing": {
+                        "stack-sm": "8px",
+                        "gutter": "24px",
+                        "margin-mobile": "20px",
+                        "margin-desktop": "48px",
+                        "section-gap": "64px",
+                        "stack-md": "16px",
+                        "stack-lg": "32px"
+                    },
+                    "fontFamily": {
+                        "headline-lg": ["Sora"],
+                        "label-sm": ["JetBrains Mono"],
+                        "title-md": ["Plus Jakarta Sans"],
+                        "display-lg": ["Sora"],
+                        "body-lg": ["Plus Jakarta Sans"],
+                        "headline-lg-mobile": ["Sora"]
+                    },
+                    "fontSize": {
+                        "headline-lg": ["32px", { "lineHeight": "40px", "letterSpacing": "-0.01em", "fontWeight": "700" }],
+                        "label-sm": ["12px", { "lineHeight": "16px", "letterSpacing": "0.05em", "fontWeight": "500" }],
+                        "title-md": ["20px", { "lineHeight": "28px", "fontWeight": "600" }],
+                        "display-lg": ["48px", { "lineHeight": "56px", "letterSpacing": "-0.02em", "fontWeight": "800" }],
+                        "body-lg": ["16px", { "lineHeight": "24px", "fontWeight": "400" }],
+                        "headline-lg-mobile": ["28px", { "lineHeight": "36px", "fontWeight": "700" }]
+                    }
+                }
+            }
+        }
+    </script>
+<style>
+        body {
+            background-color: #000000;
+            color: #e2e2e2;
+            overflow-x: hidden;
+            padding-bottom: 120px; /* Safe area for bottom nav */
+        }
+        
+        .glass-panel {
+            background-color: rgba(18, 18, 18, 0.6);
+            backdrop-filter: blur(24px);
+            -webkit-backdrop-filter: blur(24px);
+            border: 1px solid transparent;
+            background-clip: padding-box;
+            position: relative;
+        }
+
+        .glass-panel::before {
+            content: '';
+            position: absolute;
+            top: 0; right: 0; bottom: 0; left: 0;
+            z-index: -1;
+            margin: -1px;
+            border-radius: inherit;
+            background: linear-gradient(135deg, rgba(255,255,255,0.2) 0%, rgba(255,255,255,0.05) 100%);
+        }
+
+        .neon-glow-primary {
+            box-shadow: 0 0 30px rgba(221, 183, 255, 0.3);
+        }
+
+        .gradient-text {
+            background: linear-gradient(to right, #A855F7, #D8B4FE);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+        
+        /* Custom scrollbar for horizontal lists */
+        .hide-scrollbar::-webkit-scrollbar {
+            display: none;
+        }
+        .hide-scrollbar {
+            -ms-overflow-style: none;
+            scrollbar-width: none;
+        }
+    </style>
+</head>
+<body class="antialiased font-body-lg text-body-lg">
+<!-- Main Container -->
+<div class="max-w-7xl mx-auto px-margin-mobile md:px-margin-desktop pt-8 pb-32">
+<!-- Search Header -->
+<header class="mb-section-gap">
+<h1 class="font-headline-lg-mobile text-headline-lg-mobile md:font-headline-lg md:text-headline-lg mb-stack-md text-on-surface">Search</h1>
+<!-- Glassmorphic Search Bar -->
+<div class="relative w-full max-w-2xl">
+<div class="glass-panel rounded-full flex items-center px-4 py-3 transition-all duration-300 focus-within:neon-glow-primary focus-within:border-primary/50 group">
+<span class="material-symbols-outlined text-on-surface-variant mr-3 group-focus-within:text-primary transition-colors">search</span>
+<input class="w-full bg-transparent border-none text-on-surface placeholder:text-on-surface-variant/50 focus:ring-0 font-label-sm text-label-sm p-0" placeholder="Search artists, songs, or lyrics" type="text"/>
+<button class="ml-3 text-on-surface-variant hover:text-primary transition-colors">
+<span class="material-symbols-outlined">mic</span>
+</button>
+</div>
+</div>
+</header>
+<!-- Categories Grid -->
+<section class="mb-section-gap">
+<h2 class="font-title-md text-title-md mb-stack-md text-on-surface">Browse All</h2>
+<div class="grid grid-cols-2 md:grid-cols-4 gap-4">
+<!-- Category Card 1 -->
+<a class="block group rounded-xl overflow-hidden aspect-video relative glass-panel transform transition-transform hover:scale-[1.02]" href="#">
+<div class="absolute inset-0 bg-cover bg-center opacity-40 group-hover:opacity-60 transition-opacity" data-alt="Abstract swirling neon purple and deep pink light trails against a pitch black background, energetic, modern music club vibe, glowing." style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuDDxUN3Ea567G1yNWRLEh3zONxXZgblDNAuEu_IHc7lRabIXvO9tpXoez2ZukeN58eGgWpHzz20scZJTSeSSxWdBCvmI1gmdpN8WM7v8F_zUFyZvuhmgXYu20vdbgjnnuvnUzxrAvcm-HMDT93rrm6mTQjfKddd1FCM0NV01Ox00Nc9uWD2zwwmMXmfl9QiX7WIMua5PXhuQwZdtHR2p5s7qDK4kO6613yXuQXlqL-CjKcNZEXVl7R9')"></div>
+<div class="absolute inset-0 bg-gradient-to-t from-black/80 to-transparent"></div>
+<span class="absolute bottom-3 left-4 font-title-md text-title-md text-on-surface group-hover:text-primary transition-colors">Moods</span>
+</a>
+<!-- Category Card 2 -->
+<a class="block group rounded-xl overflow-hidden aspect-video relative glass-panel transform transition-transform hover:scale-[1.02]" href="#">
+<div class="absolute inset-0 bg-cover bg-center opacity-40 group-hover:opacity-60 transition-opacity" data-alt="Vibrant pop art style collage with bright cyan and magenta accents on a dark surface, energetic, contemporary aesthetic." style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuB4esUKH_flK64aMhxM3gHZTnHpnnB7TAfHM-Zf-MSNRB2W10gUOXsWbpA41UTAovYq-0GsLphfM1nabGbjI5vLKsuy6lpzUIcRYbHveLj7KklGRIDGmAdaOvAoGdIl_JKewHnvKZEqTnqhgdNv3x2o_cZhfqM84NZKT4wC46As6XDOEYfJGXVb_p6h0Du7KQXCFvvmr3xxIDwSWbX6Lbx3bPMCtoKv6bb3xPW2o3sv10IyvNLk-JCp')"></div>
+<div class="absolute inset-0 bg-gradient-to-t from-black/80 to-transparent"></div>
+<span class="absolute bottom-3 left-4 font-title-md text-title-md text-on-surface group-hover:text-primary transition-colors">Pop</span>
+</a>
+<!-- Category Card 3 -->
+<a class="block group rounded-xl overflow-hidden aspect-video relative glass-panel transform transition-transform hover:scale-[1.02]" href="#">
+<div class="absolute inset-0 bg-cover bg-center opacity-40 group-hover:opacity-60 transition-opacity" data-alt="Digital circuit board pattern glowing with intense electric blue and violet light, sleek, futuristic electronic music style." style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuCFFX7FDLpR1qYlH5SOihuVGQV53_49qDFCy35cep89-5YC4kA6xNfXJWv8JPHRKOlB1jPDMcrBDk4AigBf9Si0qtw2RomKXHvwvjyd-y_52yZwfI-JEG-6oexjgGqckM14kau2F9yfzrhfjL1LpPUYsvAFKZs0GJ8UvwteFAiAwqWI3_9B8hOqvZ5quXnvCyT7K40gEc9LEhFWHQeO3ao9O8mWuoi3x47DF5Ad8zow4qRqmIlZy46w')"></div>
+<div class="absolute inset-0 bg-gradient-to-t from-black/80 to-transparent"></div>
+<span class="absolute bottom-3 left-4 font-title-md text-title-md text-on-surface group-hover:text-primary transition-colors">Electronic</span>
+</a>
+<!-- Category Card 4 -->
+<a class="block group rounded-xl overflow-hidden aspect-video relative glass-panel transform transition-transform hover:scale-[1.02]" href="#">
+<div class="absolute inset-0 bg-cover bg-center opacity-40 group-hover:opacity-60 transition-opacity" data-alt="Urban graffiti wall illuminated by harsh neon streetlights at night, gritty, raw hip-hop aesthetic, high contrast." style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuAzPbPwAl2pZlHtL7UAE5Z2vGdigwwsVXDwXhG28mpc8KWyxwdxlDAT3w_FW3wO6Ey3oOs8tPG7E0bQjJpNA5ApAOrjlh6ooRXEV_UhPRM_5406cMsxmQ0vkvFcSxqWIE2FsnQQQArayzT-KfAEAj3ol6nG--J4hmKO1IYleK7tA-EZzoo4G5kK2tjrTxejkp0F77CnjTL2s_NOIlJtSao_hDb5nnABVxvwIuxJR3pqA8FjqrrogWzF')"></div>
+<div class="absolute inset-0 bg-gradient-to-t from-black/80 to-transparent"></div>
+<span class="absolute bottom-3 left-4 font-title-md text-title-md text-on-surface group-hover:text-primary transition-colors">Hip-Hop</span>
+</a>
+<!-- Category Card 5 -->
+<a class="block group rounded-xl overflow-hidden aspect-video relative glass-panel transform transition-transform hover:scale-[1.02]" href="#">
+<div class="absolute inset-0 bg-cover bg-center opacity-40 group-hover:opacity-60 transition-opacity" data-alt="Close up of a classic microphone under moody red spotlight, vintage aesthetic mixed with modern sleekness." style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuDgvGE1l9G0MBDMlXoaFeiVexuvFUYWZPcqRRCDC0nwCQP607bjJEAlH7LbiHeySgmrrihxJC1lmDeXy6m87jde9ZEhxr9aivUU6i8fYicAmhUD7xEO3gGQiRz78xRm-NS6dLrp9qlmrAnS1lLrMqGOpSzDpcB2hnDSlicXmLmhbtmI2DYmvCBF5E9RwZQYvoAopJ_LZV6cDEmymPdAHJCDiOkJo6wcetSybeUkYWOY_u3SWXq7FlGi')"></div>
+<div class="absolute inset-0 bg-gradient-to-t from-black/80 to-transparent"></div>
+<span class="absolute bottom-3 left-4 font-title-md text-title-md text-on-surface group-hover:text-primary transition-colors">Jazz</span>
+</a>
+<!-- Category Card 6 -->
+<a class="block group rounded-xl overflow-hidden aspect-video relative glass-panel transform transition-transform hover:scale-[1.02]" href="#">
+<div class="absolute inset-0 bg-cover bg-center opacity-40 group-hover:opacity-60 transition-opacity" data-alt="Abstract soundwaves visualizer with vibrant gradients from orange to deep purple, dynamic and fluid motion." style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuA7UEK26yvx6Y6AkjFD7MZodMxNHLIyVsvuR7wtBRS37Oei2NwZoDZIBId4fu9QLKFgpcEUfC1BNzlSkUlYC2AE7GH-SnOlWAxRyqX6N7dYyTx4dAR7FcS_frurw4UYBordHJcls5kxFYRQYHEP46UvD8CBp8EBi_WOswonyb_F1ouPnxMhHBjeuP8iI4bDBZie2YvlREy1bFmNHyaz9Xz0Uog-Ltz75Awdff3n1wUYe5IW2_OM9f0F')"></div>
+<div class="absolute inset-0 bg-gradient-to-t from-black/80 to-transparent"></div>
+<span class="absolute bottom-3 left-4 font-title-md text-title-md text-on-surface group-hover:text-primary transition-colors">New Releases</span>
+</a>
+</div>
+</section>
+<!-- Trending Searches -->
+<section>
+<h2 class="font-title-md text-title-md mb-stack-md text-on-surface">Trending Searches</h2>
+<div class="flex flex-col gap-2">
+<!-- Trending Item 1 -->
+<div class="glass-panel rounded-lg p-4 flex items-center justify-between hover:bg-white/5 transition-colors cursor-pointer group">
+<div class="flex items-center gap-4">
+<span class="font-headline-lg-mobile text-headline-lg-mobile gradient-text w-8 text-center opacity-80 group-hover:opacity-100">1</span>
+<div>
+<p class="font-title-md text-title-md text-on-surface group-hover:text-primary transition-colors">Midnight Synthesis</p>
+<p class="font-label-sm text-label-sm text-on-surface-variant">Artist</p>
+</div>
+</div>
+<span class="material-symbols-outlined text-on-surface-variant opacity-0 group-hover:opacity-100 transition-opacity">arrow_forward</span>
+</div>
+<!-- Trending Item 2 -->
+<div class="glass-panel rounded-lg p-4 flex items-center justify-between hover:bg-white/5 transition-colors cursor-pointer group">
+<div class="flex items-center gap-4">
+<span class="font-headline-lg-mobile text-headline-lg-mobile gradient-text w-8 text-center opacity-80 group-hover:opacity-100">2</span>
+<div>
+<p class="font-title-md text-title-md text-on-surface group-hover:text-primary transition-colors">Neon Nights Vol. 3</p>
+<p class="font-label-sm text-label-sm text-on-surface-variant">Album</p>
+</div>
+</div>
+<span class="material-symbols-outlined text-on-surface-variant opacity-0 group-hover:opacity-100 transition-opacity">arrow_forward</span>
+</div>
+<!-- Trending Item 3 -->
+<div class="glass-panel rounded-lg p-4 flex items-center justify-between hover:bg-white/5 transition-colors cursor-pointer group">
+<div class="flex items-center gap-4">
+<span class="font-headline-lg-mobile text-headline-lg-mobile gradient-text w-8 text-center opacity-80 group-hover:opacity-100">3</span>
+<div>
+<p class="font-title-md text-title-md text-on-surface group-hover:text-primary transition-colors">Lo-Fi Study Beats</p>
+<p class="font-label-sm text-label-sm text-on-surface-variant">Playlist</p>
+</div>
+</div>
+<span class="material-symbols-outlined text-on-surface-variant opacity-0 group-hover:opacity-100 transition-opacity">arrow_forward</span>
+</div>
+</div>
+</section>
+</div>
+<!-- BottomNavBar (Shared Component) -->
+<nav class="md:hidden bg-surface-container/60 dark:bg-surface-container/60 backdrop-blur-3xl fixed bottom-4 left-1/2 -translate-x-1/2 w-[calc(100%-40px)] rounded-full border border-white/20 shadow-[0_0_30px_rgba(221,183,255,0.3)] fixed bottom-6 left-0 right-0 mx-auto w-11/12 z-50 flex justify-around items-center h-16">
+<a class="flex items-center justify-center text-on-surface-variant p-3 hover:text-primary transition-all" href="#">
+<span class="material-symbols-outlined" data-weight="fill" style="font-variation-settings: 'FILL' 0;">home</span>
+</a>
+<a class="flex items-center justify-center bg-primary-container text-on-primary-container rounded-full p-3 shadow-[0_0_20px_rgba(221,183,255,0.5)] scale-90 duration-300" href="#">
+<span class="material-symbols-outlined" data-weight="fill" style="font-variation-settings: 'FILL' 1;">search</span>
+</a>
+<a class="flex items-center justify-center text-on-surface-variant p-3 hover:text-primary transition-all" href="#">
+<span class="material-symbols-outlined" data-weight="fill" style="font-variation-settings: 'FILL' 0;">library_music</span>
+</a>
+<a class="flex items-center justify-center text-on-surface-variant p-3 hover:text-primary transition-all" href="#">
+<span class="material-symbols-outlined" data-weight="fill" style="font-variation-settings: 'FILL' 0;">person</span>
+</a>
+</nav>
+</body></html>
