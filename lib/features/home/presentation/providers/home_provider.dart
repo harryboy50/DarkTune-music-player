@@ -1,5 +1,6 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import '../../../../models/song_model.dart';
+import '../../../../core/api/live_music_api_service.dart';
 import '../../domain/models/artist_model.dart';
 import '../../domain/models/genre_model.dart';
 import '../../domain/repositories/home_repository.dart';
@@ -12,6 +13,7 @@ class HomeState {
   final List<SongModel> madeForYou;
   final List<ArtistModel> popularArtists;
   final List<GenreModel> genres;
+  final String activeMood;
   final bool isLoading;
 
   const HomeState({
@@ -20,6 +22,7 @@ class HomeState {
     this.madeForYou = const [],
     this.popularArtists = const [],
     this.genres = const [],
+    this.activeMood = 'All',
     this.isLoading = false,
   });
 
@@ -29,6 +32,7 @@ class HomeState {
     List<SongModel>? madeForYou,
     List<ArtistModel>? popularArtists,
     List<GenreModel>? genres,
+    String? activeMood,
     bool? isLoading,
   }) {
     return HomeState(
@@ -37,6 +41,7 @@ class HomeState {
       madeForYou: madeForYou ?? this.madeForYou,
       popularArtists: popularArtists ?? this.popularArtists,
       genres: genres ?? this.genres,
+      activeMood: activeMood ?? this.activeMood,
       isLoading: isLoading ?? this.isLoading,
     );
   }
@@ -44,6 +49,7 @@ class HomeState {
 
 class HomeNotifier extends StateNotifier<HomeState> {
   final HomeRepository _repository;
+  final LiveMusicApiService _liveApiService = LiveMusicApiService();
 
   HomeNotifier(this._repository) : super(const HomeState()) {
     loadHomeData();
@@ -65,6 +71,26 @@ class HomeNotifier extends StateNotifier<HomeState> {
       genres: genres,
       isLoading: false,
     );
+  }
+
+  Future<void> selectMood(String mood) async {
+    if (mood == 'All') {
+      state = state.copyWith(activeMood: 'All');
+      return loadHomeData();
+    }
+
+    state = state.copyWith(activeMood: mood, isLoading: true);
+    final moodSongs = await _liveApiService.getMoodSongs(mood);
+
+    if (moodSongs.isNotEmpty) {
+      state = state.copyWith(
+        trendingNow: moodSongs,
+        madeForYou: moodSongs.reversed.toList(),
+        isLoading: false,
+      );
+    } else {
+      state = state.copyWith(isLoading: false);
+    }
   }
 }
 

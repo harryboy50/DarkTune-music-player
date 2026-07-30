@@ -5,6 +5,7 @@ import 'package:go_router/go_router.dart';
 import '../../../../core/theme/app_colors.dart';
 import '../../../../core/theme/app_typography.dart';
 import '../../../../core/widgets/animated_background.dart';
+import '../../../../core/widgets/glass_container.dart';
 import '../../../player/presentation/providers/player_provider.dart';
 import '../providers/home_provider.dart';
 import '../widgets/ai_mix_hero_card.dart';
@@ -14,6 +15,8 @@ import '../widgets/popular_artist_card.dart';
 
 class HomeScreen extends ConsumerWidget {
   const HomeScreen({super.key});
+
+  static const _moods = ['All', 'Chill', 'Workout', 'Lofi', 'Synthwave', 'Romantic', 'Party'];
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
@@ -82,9 +85,40 @@ class HomeScreen extends ConsumerWidget {
                 ),
               ),
 
+              // Mood & Genre Radio Selector Bar
+              SliverToBoxAdapter(
+                child: SingleChildScrollView(
+                  scrollDirection: Axis.horizontal,
+                  padding: const EdgeInsets.symmetric(horizontal: 20, vertical: 8),
+                  child: Row(
+                    children: _moods.map((mood) {
+                      final isSelected = homeState.activeMood == mood;
+                      return Padding(
+                        padding: const EdgeInsets.only(right: 8),
+                        child: GlassContainer(
+                          padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 8),
+                          borderRadius: 20,
+                          hasGlow: isSelected,
+                          onTap: () {
+                            ref.read(homeProvider.notifier).selectMood(mood);
+                          },
+                          child: Text(
+                            mood == 'All' ? '✨ All Mixes' : '$mood Vibe',
+                            style: AppTypography.labelSmall.copyWith(
+                              color: isSelected ? AppColors.primaryNeon : AppColors.textSecondary,
+                              fontWeight: isSelected ? FontWeight.bold : FontWeight.normal,
+                            ),
+                          ),
+                        ),
+                      );
+                    }).toList(),
+                  ),
+                ),
+              ),
+
               // Main Body Content Sections
               SliverPadding(
-                padding: const EdgeInsets.only(left: 20, right: 20, top: 12, bottom: 120),
+                padding: const EdgeInsets.only(left: 20, right: 20, top: 16, bottom: 120),
                 sliver: SliverList(
                   delegate: SliverChildListDelegate([
                     // 1. AI Mix Hero Banner
@@ -134,9 +168,9 @@ class HomeScreen extends ConsumerWidget {
                     ),
                     const SizedBox(height: 36),
 
-                    // 3. Trending Now Section
+                    // 3. Trending Now Section (Live Mood Streams)
                     Text(
-                      'Trending Now',
+                      homeState.activeMood == 'All' ? 'Trending Now' : '${homeState.activeMood} Playlist Radio',
                       style: AppTypography.titleLarge.copyWith(fontWeight: FontWeight.bold),
                     ),
                     const SizedBox(height: 16),
@@ -148,9 +182,9 @@ class HomeScreen extends ConsumerWidget {
                           physics: const NeverScrollableScrollPhysics(),
                           gridDelegate: SliverGridDelegateWithFixedCrossAxisCount(
                             crossAxisCount: isWide ? 2 : 1,
-                            mainAxisExtent: 88,
+                            mainAxisExtent: 84,
                             crossAxisSpacing: 16,
-                            mainAxisSpacing: 16,
+                            mainAxisSpacing: 12,
                           ),
                           itemCount: homeState.trendingNow.length,
                           itemBuilder: (context, index) {
@@ -167,39 +201,14 @@ class HomeScreen extends ConsumerWidget {
                     ),
                     const SizedBox(height: 36),
 
-                    // 4. Made For You Section
-                    Text(
-                      'Made For You',
-                      style: AppTypography.titleLarge.copyWith(fontWeight: FontWeight.bold),
-                    ),
-                    const SizedBox(height: 12),
-                    SizedBox(
-                      height: 220,
-                      child: ListView.separated(
-                        scrollDirection: Axis.horizontal,
-                        itemCount: homeState.madeForYou.length,
-                        separatorBuilder: (context, index) => const SizedBox(width: 16),
-                        itemBuilder: (context, index) {
-                          final song = homeState.madeForYou[index];
-                          return RecentlyPlayedCard(
-                            song: song,
-                            onTap: () {
-                              ref.read(playerProvider.notifier).playSong(song);
-                            },
-                          );
-                        },
-                      ),
-                    ),
-                    const SizedBox(height: 36),
-
-                    // 5. Popular Artists Section
+                    // 4. Popular Artists Section
                     Text(
                       'Popular Artists',
                       style: AppTypography.titleLarge.copyWith(fontWeight: FontWeight.bold),
                     ),
                     const SizedBox(height: 16),
                     SizedBox(
-                      height: 130,
+                      height: 140,
                       child: ListView.separated(
                         scrollDirection: Axis.horizontal,
                         itemCount: homeState.popularArtists.length,
@@ -212,52 +221,6 @@ class HomeScreen extends ConsumerWidget {
                           );
                         },
                       ),
-                    ),
-                    const SizedBox(height: 36),
-
-                    // 6. Genres & Moods Grid Section
-                    Text(
-                      'Genres & Moods',
-                      style: AppTypography.titleLarge.copyWith(fontWeight: FontWeight.bold),
-                    ),
-                    const SizedBox(height: 16),
-                    GridView.builder(
-                      shrinkWrap: true,
-                      physics: const NeverScrollableScrollPhysics(),
-                      gridDelegate: const SliverGridDelegateWithFixedCrossAxisCount(
-                        crossAxisCount: 2,
-                        mainAxisExtent: 72,
-                        crossAxisSpacing: 12,
-                        mainAxisSpacing: 12,
-                      ),
-                      itemCount: homeState.genres.length,
-                      itemBuilder: (context, index) {
-                        final genre = homeState.genres[index];
-                        return Container(
-                          padding: const EdgeInsets.all(16),
-                          decoration: BoxDecoration(
-                            borderRadius: BorderRadius.circular(16),
-                            gradient: LinearGradient(
-                              colors: [
-                                genre.color.withValues(alpha: 0.6),
-                                AppColors.surfaceContainerHigh,
-                              ],
-                              begin: Alignment.topLeft,
-                              end: Alignment.bottomRight,
-                            ),
-                            border: Border.all(color: AppColors.glassBorderLight),
-                          ),
-                          child: Align(
-                            alignment: Alignment.centerLeft,
-                            child: Text(
-                              genre.title,
-                              style: AppTypography.titleMedium.copyWith(
-                                fontWeight: FontWeight.bold,
-                              ),
-                            ),
-                          ),
-                        );
-                      },
                     ),
                   ]),
                 ),

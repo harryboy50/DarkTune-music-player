@@ -1,5 +1,7 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import '../../../../models/song_model.dart';
+import '../../../../core/storage/favorites_storage.dart';
+import '../../../../core/storage/downloads_storage.dart';
 import '../../../home/domain/models/artist_model.dart';
 import '../../domain/models/folder_model.dart';
 import '../../domain/models/library_filter.dart';
@@ -60,8 +62,13 @@ class LibraryNotifier extends StateNotifier<LibraryState> {
 
   Future<void> loadLibraryData() async {
     state = state.copyWith(isLoading: true);
-    final liked = await _repository.getLikedSongs();
-    final downloaded = await _repository.getDownloadedSongs();
+    final storedFavs = FavoritesStorage.getFavorites();
+    final storedDownloads = DownloadsStorage.getDownloads();
+    final repoLiked = await _repository.getLikedSongs();
+    final repoDownloaded = await _repository.getDownloadedSongs();
+
+    final liked = storedFavs.isNotEmpty ? storedFavs : repoLiked;
+    final downloaded = storedDownloads.isNotEmpty ? storedDownloads : repoDownloaded;
     final history = await _repository.getListeningHistory();
     final artists = await _repository.getFollowedArtists();
     final folders = await _repository.getFolders();

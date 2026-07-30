@@ -2,6 +2,8 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import '../../../../models/song_model.dart';
 import '../../../../datasources/mock_music_data.dart';
 import '../../../../core/audio/darktune_audio_handler.dart';
+import '../../../../core/storage/favorites_storage.dart';
+import '../../../../core/storage/downloads_storage.dart';
 import '../../domain/models/repeat_mode.dart';
 import '../../domain/models/audio_quality.dart';
 
@@ -88,7 +90,11 @@ class PlayerNotifier extends StateNotifier<PlayerState> {
   }
 
   Future<void> loadSong(SongModel song) async {
-    state = state.copyWith(currentSong: song);
+    final isFav = FavoritesStorage.isFavorite(song.id);
+    final isDown = DownloadsStorage.isDownloaded(song.id);
+    final updated = song.copyWith(isLiked: isFav, isDownloaded: isDown);
+
+    state = state.copyWith(currentSong: updated);
     try {
       await _audioHandler.player.setUrl(song.audioUrl);
     } catch (_) {}
@@ -138,15 +144,19 @@ class PlayerNotifier extends StateNotifier<PlayerState> {
     state = state.copyWith(repeatMode: nextMode);
   }
 
-  void toggleFavorite() {
+  Future<void> toggleFavorite() async {
     if (state.currentSong == null) return;
-    final updated = state.currentSong!.copyWith(isLiked: !state.currentSong!.isLiked);
+    await FavoritesStorage.toggleFavorite(state.currentSong!);
+    final isFav = FavoritesStorage.isFavorite(state.currentSong!.id);
+    final updated = state.currentSong!.copyWith(isLiked: isFav);
     state = state.copyWith(currentSong: updated);
   }
 
-  void toggleDownload() {
+  Future<void> toggleDownload() async {
     if (state.currentSong == null) return;
-    final updated = state.currentSong!.copyWith(isDownloaded: !state.currentSong!.isDownloaded);
+    await DownloadsStorage.toggleDownload(state.currentSong!);
+    final isDown = DownloadsStorage.isDownloaded(state.currentSong!.id);
+    final updated = state.currentSong!.copyWith(isDownloaded: isDown);
     state = state.copyWith(currentSong: updated);
   }
 
